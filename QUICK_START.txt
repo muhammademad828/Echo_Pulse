@@ -1,0 +1,136 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║              🌍 EcoPulse - Quick Start Guide 🌍              ║
+║                                                               ║
+║        Real-time Air Quality Monitoring Platform              ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+⚡ START IN 3 STEPS (5 MINUTES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Start Backend (Terminal 1)
+───────────────────────────────────
+cd backend
+php artisan migrate
+php artisan serve
+
+✅ Backend running at: http://localhost:8000
+
+
+STEP 2: Start Frontend (Terminal 2)
+────────────────────────────────────
+cd frontend
+php -S localhost:3000
+
+✅ Frontend running at: http://localhost:3000
+
+
+STEP 3: Open Browser
+─────────────────────
+Open: http://localhost:3000
+
+🎉 Done! Start exploring EcoPulse!
+
+
+📋 WHAT YOU CAN DO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WITHOUT ACCOUNT:
+  ✓ View landing page with live AQI
+  ✓ Try demo page
+  ✓ Search any city worldwide
+  ✓ View air quality data
+  ✓ See pollutant levels
+
+WITH ACCOUNT (FREE):
+  ✓ Personal dashboard
+  ✓ Save favorite cities
+  ✓ View history
+  ✓ Interactive map
+  ✓ Chat with Echo Bot
+  ✓ Get health recommendations
+
+
+🎯 FIRST TIME SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Register Account:
+   - Click "Get Started"
+   - Enter your details
+   - Auto-login to dashboard
+
+2. Try Features:
+   - Search for cities
+   - Add favorites
+   - Explore map
+   - Chat with bot
+
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+README.md              - Complete project documentation
+SETUP_GUIDE.md         - Detailed setup instructions
+API_DOCUMENTATION.md   - API reference
+FEATURES.md            - Features documentation
+
+
+🐛 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: Migration fails
+Solution: php artisan migrate:fresh
+
+Problem: CORS errors
+Solution: php artisan config:clear
+
+Problem: Port already in use
+Solution: php artisan serve --port=8080
+
+
+🔧 REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ PHP 8.2+
+✓ Composer
+✓ SQLite (included) or MySQL
+
+
+🌟 FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Real-time air quality data
+✓ Interactive world map
+✓ AI-powered chatbot
+✓ 7-day forecast
+✓ Health recommendations
+✓ Favorite cities tracking
+✓ Beautiful dark theme
+✓ Mobile responsive
+
+
+📞 SUPPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check documentation files for detailed help
+Review browser console for errors (F12)
+Check Laravel logs: backend/storage/logs/laravel.log
+
+
+🎓 LEARN MORE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Backend Code:  backend/app/Http/Controllers/
+Frontend Code: frontend/*.js
+API Routes:    backend/routes/api.php
+Styling:       frontend/style.css
+
+
+═══════════════════════════════════════════════════════════════
+
+Built with ❤️ for NASA Space Apps Challenge 2025
+
+EcoPulse - Know Your Air Quality, Right Now
+
+═══════════════════════════════════════════════════════════════

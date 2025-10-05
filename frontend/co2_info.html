@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO₂ Information - EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .co2-page {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            padding: 40px 20px;
+        }
+
+        .co2-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(244, 224, 77, 0.1) 0%, transparent 100%);
+            border-radius: 16px;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .page-hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            margin-bottom: 50px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .section-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .info-list li::before {
+            content: attr(data-icon);
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        .info-list li strong {
+            color: var(--primary-color);
+        }
+
+        .action-box {
+            background: rgba(244, 224, 77, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+            margin-top: 30px;
+        }
+
+        .action-box h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .action-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: var(--darker-bg);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Arabic Section */
+        .rtl-section {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .rtl-section .action-box {
+            border-left: none;
+            border-right: 5px solid var(--primary-color);
+        }
+
+        .rtl-section .info-list li {
+            padding-left: 0;
+            padding-right: 40px;
+        }
+
+        .rtl-section .info-list li::before {
+            left: auto;
+            right: 0;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-card {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="echopulse.jpg" alt="EcoPulse Logo" style="height: 40px; border-radius: 8px;">
+                <h1><a href="index.html">EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="air_quality_cities_heatmap.html">Heatmap</a></li>
+                <li><a href="weather_forecast.html">Weather</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="co2_info.html" class="active">CO₂ Info</a></li>
+                <li><a href="chatbot.html">Echo Bot</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="co2-page">
+        <div class="co2-container">
+            <!-- Hero Section -->
+            <div class="page-hero">
+                <h1><i class="fas fa-globe-americas"></i> Understanding CO₂ Emissions</h1>
+                <p>Learn about carbon dioxide, its impact on our planet, and what we can do to reduce it</p>
+            </div>
+
+            <!-- English Section -->
+            <div class="content-section">
+                <div class="section-card">
+                    <h2 class="section-title">What is Carbon Dioxide (CO₂)?</h2>
+                    <p class="section-text">
+                        <strong style="color: var(--primary-color);">Carbon Dioxide (CO₂)</strong> is a colorless, odorless greenhouse gas that is naturally present in Earth's atmosphere. It plays a vital role in the carbon cycle and is essential for plant photosynthesis. However, human activities have dramatically increased CO₂ levels, leading to serious environmental consequences.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-value">420 ppm</div>
+                            <div class="stat-label">Current CO₂ Level</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-temperature-high"></i></div>
+                            <div class="stat-value">+1.1°C</div>
+                            <div class="stat-label">Global Temperature Rise</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-industry"></i></div>
+                            <div class="stat-value">36 Gt</div>
+                            <div class="stat-label">Annual CO₂ Emissions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-card">
+                    <h2 class="section-title">Why is Reducing Excess CO₂ Critical?</h2>
+                    <ul class="info-list">
+                        <li data-icon=""><i class="fas fa-temperature-high"></i> 
+                            <strong>Climate Change:</strong> Excess CO₂ traps heat in the atmosphere, causing global temperatures to rise. This leads to more extreme weather patterns, including heatwaves, droughts, and intense storms.
+                        </li>
+                        <li data-icon=""><i class="fas fa-water"></i> 
+                            <strong>Ocean Acidification:</strong> About 30% of CO₂ dissolves into oceans, making them more acidic. This threatens marine ecosystems, coral reefs, and shellfish populations.
+                        </li>
+                        <li data-icon=""><i class="fas fa-mountain"></i> 
+                            <strong>Melting Ice Caps:</strong> Rising temperatures accelerate the melting of polar ice caps and glaciers, contributing to sea-level rise and threatening coastal communities.
+                        </li>
+                        <li data-icon=""><i class="fas fa-wind"></i> 
+                            <strong>Extreme Weather Events:</strong> Higher CO₂ levels intensify hurricanes, floods, wildfires, and other natural disasters, causing widespread damage and loss of life.
+                        </li>
+                        <li data-icon=""><i class="fas fa-heart"></i> 
+                            <strong>Health Impacts:</strong> Poor air quality from increased CO₂ and related pollutants affects respiratory health, cardiovascular systems, and overall well-being.
+                        </li>
+                        <li data-icon=""><i class="fas fa-seedling"></i> 
+                            <strong>Food Security:</strong> Climate change disrupts agriculture, reduces crop yields, and threatens global food supplies.
+                        </li>
+                    </ul>
+
+                    <div class="action-box">
+                        <h3><i class="fas fa-lightbulb"></i> What Can We Do?</h3>
+                        <p>
+                            <strong>Individual Actions:</strong> Reduce energy consumption, use public transportation, eat less meat, support renewable energy, plant trees, and reduce waste.
+                        </p>
+                        <p style="margin-top: 15px;">
+                            <strong>Collective Solutions:</strong> Support clean energy policies, invest in carbon capture technology, protect forests, promote sustainable agriculture, and advocate for climate action.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arabic Section -->
+            <div class="content-section rtl-section">
+                <div class="section-card">
+                    <h2 class="section-title">ما هو ثاني أكسيد الكربون (CO₂)؟</h2>
+                    <p class="section-text">
+                        <strong style="color: var(--primary-color);">ثاني أكسيد الكربون (CO₂)</strong> هو غاز دفيئة عديم اللون والرائحة موجود بشكل طبيعي في الغلاف الجوي للأرض. يلعب دوراً حيوياً في دورة الكربون وهو ضروري لعملية التمثيل الضوئي للنباتات. ومع ذلك، فقد أدت الأنشطة البشرية إلى زيادة مستويات CO₂ بشكل كبير، مما أدى إلى عواقب بيئية خطيرة.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-value">420 جزء/مليون</div>
+                            <div class="stat-label">مستوى CO₂ الحالي</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-temperature-high"></i></div>
+                            <div class="stat-value">+1.1 درجة</div>
+                            <div class="stat-label">ارتفاع درجة الحرارة العالمية</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-industry"></i></div>
+                            <div class="stat-value">36 مليار طن</div>
+                            <div class="stat-label">انبعاثات CO₂ السنوية</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section rtl-section">
+                <div class="section-card">
+                    <h2 class="section-title">لماذا من الضروري تقليل الكميات الزائدة من CO₂؟</h2>
+                    <ul class="info-list">
+                        <li data-icon=""><i class="fas fa-temperature-high"></i> 
+                            <strong>تغير المناخ:</strong> يحبس CO₂ الزائد الحرارة في الغلاف الجوي، مما يتسبب في ارتفاع درجات الحرارة العالمية. يؤدي هذا إلى أنماط طقس أكثر تطرفاً، بما في ذلك موجات الحر والجفاف والعواصف الشديدة.
+                        </li>
+                        <li data-icon=""><i class="fas fa-water"></i> 
+                            <strong>تحمض المحيطات:</strong> حوالي 30٪ من CO₂ يذوب في المحيطات، مما يجعلها أكثر حمضية. هذا يهدد النظم البيئية البحرية والشعاب المرجانية ومجموعات الرخويات.
+                        </li>
+                        <li data-icon=""><i class="fas fa-mountain"></i> 
+                            <strong>ذوبان القمم الجليدية:</strong> ارتفاع درجات الحرارة يسرع من ذوبان القمم الجليدية القطبية والأنهار الجليدية، مما يساهم في ارتفاع مستوى سطح البحر ويهدد المجتمعات الساحلية.
+                        </li>
+                        <li data-icon=""><i class="fas fa-wind"></i> 
+                            <strong>الأحداث الجوية المتطرفة:</strong> مستويات CO₂ الأعلى تكثف الأعاصير والفيضانات وحرائق الغابات والكوارث الطبيعية الأخرى، مما يسبب أضراراً واسعة النطاق وخسائر في الأرواح.
+                        </li>
+                        <li data-icon=""><i class="fas fa-heart"></i> 
+                            <strong>التأثيرات الصحية:</strong> جودة الهواء الرديئة الناتجة عن زيادة CO₂ والملوثات ذات الصلة تؤثر على صحة الجهاز التنفسي والقلب والأوعية الدموية والرفاهية العامة.
+                        </li>
+                        <li data-icon=""><i class="fas fa-seedling"></i> 
+                            <strong>الأمن الغذائي:</strong> تغير المناخ يعطل الزراعة ويقلل من إنتاج المحاصيل ويهدد الإمدادات الغذائية العالمية.
+                        </li>
+                    </ul>
+
+                    <div class="action-box">
+                        <h3><i class="fas fa-lightbulb"></i> ماذا يمكننا أن نفعل؟</h3>
+                        <p>
+                            <strong>الإجراءات الفردية:</strong> تقليل استهلاك الطاقة، استخدام وسائل النقل العام، تناول كميات أقل من اللحوم، دعم الطاقة المتجددة، زراعة الأشجار، وتقليل النفايات.
+                        </p>
+                        <p style="margin-top: 15px;">
+                            <strong>الحلول الجماعية:</strong> دعم سياسات الطاقة النظيفة، الاستثمار في تكنولوجيا احتجاز الكربون، حماية الغابات، تعزيز الزراعة المستدامة، والدعوة إلى العمل المناخي.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

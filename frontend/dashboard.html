@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="echopulse.jpg" alt="EcoPulse Logo" style="height: 40px; border-radius: 8px;">
+                <h1><a href="index.html">EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="air_quality_cities_heatmap.html">Heatmap</a></li>
+                <li><a href="weather_forecast.html">Weather</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="co2_info.html">CO₂ Info</a></li>
+                <li><a href="chatbot.html">Echo Bot</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Air Quality Dashboard</h1>
+            <p>Real-time monitoring and analysis</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="citySearch" placeholder="Search for a city..." onkeypress="handleSearchKeypress(event)">
+                <button class="btn btn-primary" onclick="searchCity()">🔍 Search</button>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Current Air Quality Card -->
+            <div class="dashboard-card card-large">
+                <h2>Air quality in <span id="currentCity">Loading...</span></h2>
+                <div class="aqi-display">
+                    <div class="aqi-gauge">
+                        <svg viewBox="0 0 200 120" class="gauge-svg">
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e0e0e0" stroke-width="20" stroke-linecap="round"/>
+                            <path id="gaugeProgress" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#4caf50" stroke-width="20" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                            <text x="100" y="80" text-anchor="middle" class="gauge-value" id="gaugeValue">--</text>
+                            <text x="100" y="100" text-anchor="middle" class="gauge-label">AQI</text>
+                        </svg>
+                    </div>
+                    <div class="aqi-info">
+                        <div class="aqi-status" id="aqiStatus">
+                            <span class="status-icon">🌤️</span>
+                            <span id="aqiQuality">Loading...</span>
+                        </div>
+                        <p class="aqi-update">Updated: <span id="lastUpdate">--</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Recommendations -->
+            <div class="dashboard-card">
+                <h3>Health Recommendations</h3>
+                <div id="healthRecommendations" class="recommendations-list">
+                    <div class="recommendation-item">
+                        <span class="rec-icon">⏳</span>
+                        <span>Loading recommendations...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Forecast -->
+            <div class="dashboard-card card-full">
+                <h3>Daily Forecast</h3>
+                <div class="forecast-container" id="forecastContainer">
+                    <div class="forecast-loading">Loading forecast data...</div>
+                </div>
+            </div>
+
+            <!-- Pollutant Concentrations -->
+            <div class="dashboard-card">
+                <h3>Pollutant Concentrations</h3>
+                <div class="pollutants-list" id="pollutantsList">
+                    <div class="pollutant-item">
+                        <span class="pollutant-name">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Air Quality Map Preview -->
+            <div class="dashboard-card">
+                <h3>Air Quality Map</h3>
+                <div id="miniMap" class="mini-map"></div>
+                <button class="btn btn-secondary btn-block" onclick="window.location.href='map.html'">View Full Map</button>
+            </div>
+
+            <!-- Favorite Cities -->
+            <div class="dashboard-card card-full">
+                <div class="card-header-flex">
+                    <h3>Favorite Cities</h3>
+                    <button class="btn btn-primary btn-sm" onclick="showAddFavoriteModal()">+ Add City</button>
+                </div>
+                <div id="favoriteCities" class="favorites-grid">
+                    <div class="loading-text">Loading favorites...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Favorite Modal -->
+    <div id="addFavoriteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Favorite City</h3>
+                <button class="modal-close" onclick="closeAddFavoriteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>City Name</label>
+                    <input type="text" id="favCityName" placeholder="Enter city name">
+                </div>
+                <div class="form-group">
+                    <label>Country (Optional)</label>
+                    <input type="text" id="favCountry" placeholder="Enter country">
+                </div>
+                <div id="modalError" class="error-message" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddFavoriteModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="addFavoriteCity()">Add City</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

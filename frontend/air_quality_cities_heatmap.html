@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <title>Air Quality Heatmap - EcoPulse</title>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+                
+                .heatmap-wrapper {
+                    position: relative;
+                    width: 100%;
+                    height: calc(100vh - 70px);
+                    margin-top: 70px;
+                }
+                
+                #map_3acb2ac7c8214c7a025a0e5a3b46f048 {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    left: 0;
+                    top: 0;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="echopulse.jpg" alt="EcoPulse Logo" style="height: 40px; border-radius: 8px;">
+                <h1><a href="index.html">EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="air_quality_cities_heatmap.html" class="active">Heatmap</a></li>
+                <li><a href="weather_forecast.html">Weather</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="co2_info.html">CO₂ Info</a></li>
+                <li><a href="chatbot.html">Echo Bot</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="heatmap-wrapper">
+        <div class="folium-map" id="map_3acb2ac7c8214c7a025a0e5a3b46f048"></div>
+    </div>
+        
+</body>
+<script>
+    
+    
+            var map_3acb2ac7c8214c7a025a0e5a3b46f048 = L.map(
+                "map_3acb2ac7c8214c7a025a0e5a3b46f048",
+                {
+                    center: [20.0, 10.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d25c1ef847f7fde81ac90e9a49eb3a31 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d25c1ef847f7fde81ac90e9a49eb3a31.addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+            var circle_marker_2ca9166ae5a4c42fcf04c73a7916435e = L.circleMarker(
+                [30.0444, 31.2357],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_40c79f9fe342ba0f853f5bde2f1452cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e7a9dd8c7ef1e909e50ef871a62993c = $(`<div id="html_7e7a9dd8c7ef1e909e50ef871a62993c" style="width: 100.0%; height: 100.0%;">         <b>Cairo</b><br>         Lat: 30.0444, Lon: 31.2357<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:42<br><br>         CO: 107.57 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 5.16 µg/m³<br>         O₃: 69.39 µg/m³<br>         SO₂: 3.24 µg/m³<br>         PM2.5: 9.99 µg/m³<br>         PM10: 42.84 µg/m³<br>         NH₃: 2.95 µg/m³<br>         </div>`)[0];
+                popup_40c79f9fe342ba0f853f5bde2f1452cd.setContent(html_7e7a9dd8c7ef1e909e50ef871a62993c);
+            
+        
+
+        circle_marker_2ca9166ae5a4c42fcf04c73a7916435e.bindPopup(popup_40c79f9fe342ba0f853f5bde2f1452cd)
+        ;
+
+        
+    
+    
+            var circle_marker_d78f93caca84c03999e2606728376f10 = L.circleMarker(
+                [31.2001, 29.9187],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_2bd4be732d858501f25c0a8e4b9e51f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6eec2430efddec991149c9fec3a15139 = $(`<div id="html_6eec2430efddec991149c9fec3a15139" style="width: 100.0%; height: 100.0%;">         <b>Alexandria</b><br>         Lat: 31.2001, Lon: 29.9187<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:43<br><br>         CO: 100.36 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 1.61 µg/m³<br>         O₃: 79.75 µg/m³<br>         SO₂: 2.62 µg/m³<br>         PM2.5: 9.2 µg/m³<br>         PM10: 36.71 µg/m³<br>         NH₃: 0.06 µg/m³<br>         </div>`)[0];
+                popup_2bd4be732d858501f25c0a8e4b9e51f3.setContent(html_6eec2430efddec991149c9fec3a15139);
+            
+        
+
+        circle_marker_d78f93caca84c03999e2606728376f10.bindPopup(popup_2bd4be732d858501f25c0a8e4b9e51f3)
+        ;
+
+        
+    
+    
+            var circle_marker_b52661760d6f5520f466ee1ea2b09942 = L.circleMarker(
+                [30.0131, 31.2089],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_f30620bc0aa44b4ad74aaf75847b9934 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3042a07d8d3b904153a77d841685bfaf = $(`<div id="html_3042a07d8d3b904153a77d841685bfaf" style="width: 100.0%; height: 100.0%;">         <b>Giza</b><br>         Lat: 30.0131, Lon: 31.2089<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:45<br><br>         CO: 107.57 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 5.16 µg/m³<br>         O₃: 69.39 µg/m³<br>         SO₂: 3.24 µg/m³<br>         PM2.5: 9.99 µg/m³<br>         PM10: 42.84 µg/m³<br>         NH₃: 2.95 µg/m³<br>         </div>`)[0];
+                popup_f30620bc0aa44b4ad74aaf75847b9934.setContent(html_3042a07d8d3b904153a77d841685bfaf);
+            
+        
+
+        circle_marker_b52661760d6f5520f466ee1ea2b09942.bindPopup(popup_f30620bc0aa44b4ad74aaf75847b9934)
+        ;
+
+        
+    
+    
+            var circle_marker_cda76a52b7b5309ae619e4d05f455b2f = L.circleMarker(
+                [30.5523, 31.009],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_0d25d2c77690f3697833a540a2ab4bd1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4f08132f71fad8c2414f482ee74e859b = $(`<div id="html_4f08132f71fad8c2414f482ee74e859b" style="width: 100.0%; height: 100.0%;">         <b>Shibin El Kom</b><br>         Lat: 30.5523, Lon: 31.009<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:46<br><br>         CO: 105.42 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 4.48 µg/m³<br>         O₃: 71.21 µg/m³<br>         SO₂: 1.85 µg/m³<br>         PM2.5: 10.64 µg/m³<br>         PM10: 46.01 µg/m³<br>         NH₃: 1.68 µg/m³<br>         </div>`)[0];
+                popup_0d25d2c77690f3697833a540a2ab4bd1.setContent(html_4f08132f71fad8c2414f482ee74e859b);
+            
+        
+
+        circle_marker_cda76a52b7b5309ae619e4d05f455b2f.bindPopup(popup_0d25d2c77690f3697833a540a2ab4bd1)
+        ;
+
+        
+    
+    
+            var circle_marker_856d4e2cfba13da9108647298b7c213f = L.circleMarker(
+                [30.6427964, 31.1738102],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_3639bd1fab36bba11ce8173c5a7896af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b7465bb44be590ac0660f0814d9b60e = $(`<div id="html_9b7465bb44be590ac0660f0814d9b60e" style="width: 100.0%; height: 100.0%;">         <b>Kafr helal</b><br>         Lat: 30.6427964, Lon: 31.1738102<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:47<br><br>         CO: 106.06 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 5.39 µg/m³<br>         O₃: 70.7 µg/m³<br>         SO₂: 3.3 µg/m³<br>         PM2.5: 11.26 µg/m³<br>         PM10: 46.65 µg/m³<br>         NH₃: 1.53 µg/m³<br>         </div>`)[0];
+                popup_3639bd1fab36bba11ce8173c5a7896af.setContent(html_9b7465bb44be590ac0660f0814d9b60e);
+            
+        
+
+        circle_marker_856d4e2cfba13da9108647298b7c213f.bindPopup(popup_3639bd1fab36bba11ce8173c5a7896af)
+        ;
+
+        
+    
+    
+            var circle_marker_37d4b8ff0b61106d1fda90d1a0eff10f = L.circleMarker(
+                [24.0889, 32.8998],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_2dd366ead55061030786ff86cccd21f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92c932dcd3e56eb29fadd5fee23fe5d5 = $(`<div id="html_92c932dcd3e56eb29fadd5fee23fe5d5" style="width: 100.0%; height: 100.0%;">         <b>Aswan</b><br>         Lat: 24.0889, Lon: 32.8998<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 3 (Moderate 😐 (Unhealthy for sensitive))<br>         OWM time: 2025-10-03 19:48:48<br><br>         CO: 87.32 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 0.7 µg/m³<br>         O₃: 78.49 µg/m³<br>         SO₂: 0.4 µg/m³<br>         PM2.5: 17.14 µg/m³<br>         PM10: 61.17 µg/m³<br>         NH₃: 0.02 µg/m³<br>         </div>`)[0];
+                popup_2dd366ead55061030786ff86cccd21f1.setContent(html_92c932dcd3e56eb29fadd5fee23fe5d5);
+            
+        
+
+        circle_marker_37d4b8ff0b61106d1fda90d1a0eff10f.bindPopup(popup_2dd366ead55061030786ff86cccd21f1)
+        ;
+
+        
+    
+    
+            var circle_marker_5a053a22f5ab51660e4b06c3763a052e = L.circleMarker(
+                [27.1801, 31.1837],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_7bb34e9dd5d8c98ff3a3cae8d359933d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89729edc518abaaa4b299a6c521d47a9 = $(`<div id="html_89729edc518abaaa4b299a6c521d47a9" style="width: 100.0%; height: 100.0%;">         <b>Asyut</b><br>         Lat: 27.1801, Lon: 31.1837<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:49<br><br>         CO: 90.84 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 0.91 µg/m³<br>         O₃: 79.03 µg/m³<br>         SO₂: 0.73 µg/m³<br>         PM2.5: 10.21 µg/m³<br>         PM10: 36.41 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_7bb34e9dd5d8c98ff3a3cae8d359933d.setContent(html_89729edc518abaaa4b299a6c521d47a9);
+            
+        
+
+        circle_marker_5a053a22f5ab51660e4b06c3763a052e.bindPopup(popup_7bb34e9dd5d8c98ff3a3cae8d359933d)
+        ;
+
+        
+    
+    
+            var circle_marker_2a5650a6406dd518583c0c815b8dca67 = L.circleMarker(
+                [31.0364, 31.3807],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_c5206f4b41c70ec713eff4dfe7f900da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03c4740838165783b6a55af3149a305e = $(`<div id="html_03c4740838165783b6a55af3149a305e" style="width: 100.0%; height: 100.0%;">         <b>Mansoura</b><br>         Lat: 31.0364, Lon: 31.3807<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:51<br><br>         CO: 112.21 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 9.99 µg/m³<br>         O₃: 69.72 µg/m³<br>         SO₂: 7.96 µg/m³<br>         PM2.5: 13.08 µg/m³<br>         PM10: 48.58 µg/m³<br>         NH₃: 1.78 µg/m³<br>         </div>`)[0];
+                popup_c5206f4b41c70ec713eff4dfe7f900da.setContent(html_03c4740838165783b6a55af3149a305e);
+            
+        
+
+        circle_marker_2a5650a6406dd518583c0c815b8dca67.bindPopup(popup_c5206f4b41c70ec713eff4dfe7f900da)
+        ;
+
+        
+    
+    
+            var circle_marker_cd5ffc73dd4eaff286334ccff86859ee = L.circleMarker(
+                [30.7865, 31.0004],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_2832253c6db828527e04a2360e7dfcf8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fba0c1242a2ff74b09777f712476b20 = $(`<div id="html_1fba0c1242a2ff74b09777f712476b20" style="width: 100.0%; height: 100.0%;">         <b>Tanta</b><br>         Lat: 30.7865, Lon: 31.0004<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:53<br><br>         CO: 106.06 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 5.39 µg/m³<br>         O₃: 70.7 µg/m³<br>         SO₂: 3.3 µg/m³<br>         PM2.5: 11.26 µg/m³<br>         PM10: 46.65 µg/m³<br>         NH₃: 1.53 µg/m³<br>         </div>`)[0];
+                popup_2832253c6db828527e04a2360e7dfcf8.setContent(html_1fba0c1242a2ff74b09777f712476b20);
+            
+        
+
+        circle_marker_cd5ffc73dd4eaff286334ccff86859ee.bindPopup(popup_2832253c6db828527e04a2360e7dfcf8)
+        ;
+
+        
+    
+    
+            var circle_marker_fa1d7b5df9ea487b7f3e5f93050ce19d = L.circleMarker(
+                [40.7128, -74.006],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_9c5e4e13bb63013e81c16ddfac03f28f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52b02cd6743e5dbe13da9973e4c4c5b0 = $(`<div id="html_52b02cd6743e5dbe13da9973e4c4c5b0" style="width: 100.0%; height: 100.0%;">         <b>New York</b><br>         Lat: 40.7128, Lon: -74.006<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 3 (Moderate 😐 (Unhealthy for sensitive))<br>         OWM time: 2025-10-03 19:46:57<br><br>         CO: 113.75 µg/m³<br>         NO: 0.29 µg/m³<br>         NO₂: 1.85 µg/m³<br>         O₃: 108.74 µg/m³<br>         SO₂: 1.53 µg/m³<br>         PM2.5: 4.51 µg/m³<br>         PM10: 7.74 µg/m³<br>         NH₃: 0.07 µg/m³<br>         </div>`)[0];
+                popup_9c5e4e13bb63013e81c16ddfac03f28f.setContent(html_52b02cd6743e5dbe13da9973e4c4c5b0);
+            
+        
+
+        circle_marker_fa1d7b5df9ea487b7f3e5f93050ce19d.bindPopup(popup_9c5e4e13bb63013e81c16ddfac03f28f)
+        ;
+
+        
+    
+    
+            var circle_marker_4372e83576233f47473e6db4457eb09b = L.circleMarker(
+                [34.0522, -118.2437],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_b81a471559d20aa35dbccda574f74561 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3aef93d15d4aa25463084bc8ed91dbbb = $(`<div id="html_3aef93d15d4aa25463084bc8ed91dbbb" style="width: 100.0%; height: 100.0%;">         <b>Los Angeles</b><br>         Lat: 34.0522, Lon: -118.2437<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:56<br><br>         CO: 99.24 µg/m³<br>         NO: 0.05 µg/m³<br>         NO₂: 0.23 µg/m³<br>         O₃: 89.19 µg/m³<br>         SO₂: 0.41 µg/m³<br>         PM2.5: 3 µg/m³<br>         PM10: 11.91 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_b81a471559d20aa35dbccda574f74561.setContent(html_3aef93d15d4aa25463084bc8ed91dbbb);
+            
+        
+
+        circle_marker_4372e83576233f47473e6db4457eb09b.bindPopup(popup_b81a471559d20aa35dbccda574f74561)
+        ;
+
+        
+    
+    
+            var circle_marker_06d265ccb7c903a2275ab742d285da1a = L.circleMarker(
+                [51.5074, -0.1278],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_3c5461a73831fc9893a5825bcd684138 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb24cc7c730aa694bb0f4e5a6252174f = $(`<div id="html_cb24cc7c730aa694bb0f4e5a6252174f" style="width: 100.0%; height: 100.0%;">         <b>London</b><br>         Lat: 51.5074, Lon: -0.1278<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:57<br><br>         CO: 91.98 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 3.64 µg/m³<br>         O₃: 63.32 µg/m³<br>         SO₂: 1.54 µg/m³<br>         PM2.5: 3.26 µg/m³<br>         PM10: 6.36 µg/m³<br>         NH₃: 0.13 µg/m³<br>         </div>`)[0];
+                popup_3c5461a73831fc9893a5825bcd684138.setContent(html_cb24cc7c730aa694bb0f4e5a6252174f);
+            
+        
+
+        circle_marker_06d265ccb7c903a2275ab742d285da1a.bindPopup(popup_3c5461a73831fc9893a5825bcd684138)
+        ;
+
+        
+    
+    
+            var circle_marker_db2ee732410b8661f77015ddc8dc6e8f = L.circleMarker(
+                [48.8566, 2.3522],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_22a386afad2680a09edb09c75a79f107 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_841b4cd23b6ad2de549a9b4814937107 = $(`<div id="html_841b4cd23b6ad2de549a9b4814937107" style="width: 100.0%; height: 100.0%;">         <b>Paris</b><br>         Lat: 48.8566, Lon: 2.3522<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:48:58<br><br>         CO: 114.85 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 2.9 µg/m³<br>         O₃: 64.07 µg/m³<br>         SO₂: 0.16 µg/m³<br>         PM2.5: 3.99 µg/m³<br>         PM10: 4.56 µg/m³<br>         NH₃: 0.47 µg/m³<br>         </div>`)[0];
+                popup_22a386afad2680a09edb09c75a79f107.setContent(html_841b4cd23b6ad2de549a9b4814937107);
+            
+        
+
+        circle_marker_db2ee732410b8661f77015ddc8dc6e8f.bindPopup(popup_22a386afad2680a09edb09c75a79f107)
+        ;
+
+        
+    
+    
+            var circle_marker_1c9c512b1c4dd48dd001fe408f6986c3 = L.circleMarker(
+                [52.52, 13.405],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_986bd71aadfa9ddb82efe63bd24a28cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28d92d662b9f188f66a1536aa3a67b60 = $(`<div id="html_28d92d662b9f188f66a1536aa3a67b60" style="width: 100.0%; height: 100.0%;">         <b>Berlin</b><br>         Lat: 52.52, Lon: 13.405<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:48:59<br><br>         CO: 157.32 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 13.44 µg/m³<br>         O₃: 47.95 µg/m³<br>         SO₂: 3.01 µg/m³<br>         PM2.5: 8.38 µg/m³<br>         PM10: 9.75 µg/m³<br>         NH₃: 3.8 µg/m³<br>         </div>`)[0];
+                popup_986bd71aadfa9ddb82efe63bd24a28cf.setContent(html_28d92d662b9f188f66a1536aa3a67b60);
+            
+        
+
+        circle_marker_1c9c512b1c4dd48dd001fe408f6986c3.bindPopup(popup_986bd71aadfa9ddb82efe63bd24a28cf)
+        ;
+
+        
+    
+    
+            var circle_marker_4f3ec81152f1ec96999d6839036c68ba = L.circleMarker(
+                [41.9028, 12.4964],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_f4cbda564cd24db04b3510176c4435ce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4d7e21f6b208a7d9100f9f055a29f935 = $(`<div id="html_4d7e21f6b208a7d9100f9f055a29f935" style="width: 100.0%; height: 100.0%;">         <b>Rome</b><br>         Lat: 41.9028, Lon: 12.4964<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 3 (Moderate 😐 (Unhealthy for sensitive))<br>         OWM time: 2025-10-03 19:49:01<br><br>         CO: 110.85 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 0.63 µg/m³<br>         O₃: 102.5 µg/m³<br>         SO₂: 0.67 µg/m³<br>         PM2.5: 2.95 µg/m³<br>         PM10: 6.66 µg/m³<br>         NH₃: 0.71 µg/m³<br>         </div>`)[0];
+                popup_f4cbda564cd24db04b3510176c4435ce.setContent(html_4d7e21f6b208a7d9100f9f055a29f935);
+            
+        
+
+        circle_marker_4f3ec81152f1ec96999d6839036c68ba.bindPopup(popup_f4cbda564cd24db04b3510176c4435ce)
+        ;
+
+        
+    
+    
+            var circle_marker_470050228a789751dd2ad355d54e5002 = L.circleMarker(
+                [35.6762, 139.6503],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_aea07d55e9a944d9a908d5cb9079ffef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28d36f41b460c65ac425b47c1b2a8018 = $(`<div id="html_28d36f41b460c65ac425b47c1b2a8018" style="width: 100.0%; height: 100.0%;">         <b>Tokyo</b><br>         Lat: 35.6762, Lon: 139.6503<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:02<br><br>         CO: 126.87 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 12.08 µg/m³<br>         O₃: 79.94 µg/m³<br>         SO₂: 8.17 µg/m³<br>         PM2.5: 5.98 µg/m³<br>         PM10: 10.21 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_aea07d55e9a944d9a908d5cb9079ffef.setContent(html_28d36f41b460c65ac425b47c1b2a8018);
+            
+        
+
+        circle_marker_470050228a789751dd2ad355d54e5002.bindPopup(popup_aea07d55e9a944d9a908d5cb9079ffef)
+        ;
+
+        
+    
+    
+            var circle_marker_c1e25a1914940328b4b39854f01e2c32 = L.circleMarker(
+                [39.9042, 116.4074],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_c301c1ed436788a1eaa066f947cd675c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b13ef77f401843e799c0f6e7392a5419 = $(`<div id="html_b13ef77f401843e799c0f6e7392a5419" style="width: 100.0%; height: 100.0%;">         <b>Beijing</b><br>         Lat: 39.9042, Lon: 116.4074<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 5 (Very Poor 🚨)<br>         OWM time: 2025-10-03 19:49:03<br><br>         CO: 627.58 µg/m³<br>         NO: 1.85 µg/m³<br>         NO₂: 38.53 µg/m³<br>         O₃: 4.97 µg/m³<br>         SO₂: 13.21 µg/m³<br>         PM2.5: 92.24 µg/m³<br>         PM10: 127.66 µg/m³<br>         NH₃: 43.06 µg/m³<br>         </div>`)[0];
+                popup_c301c1ed436788a1eaa066f947cd675c.setContent(html_b13ef77f401843e799c0f6e7392a5419);
+            
+        
+
+        circle_marker_c1e25a1914940328b4b39854f01e2c32.bindPopup(popup_c301c1ed436788a1eaa066f947cd675c)
+        ;
+
+        
+    
+    
+            var circle_marker_e915384f36475ae61907048a01bf5f77 = L.circleMarker(
+                [19.076, 72.8777],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_3513e802d1fe49b9fe0dcbc2769cc1ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_caecf6bdb8d358d708a54a744f06d33a = $(`<div id="html_caecf6bdb8d358d708a54a744f06d33a" style="width: 100.0%; height: 100.0%;">         <b>Mumbai</b><br>         Lat: 19.076, Lon: 72.8777<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:04<br><br>         CO: 80.25 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 0.09 µg/m³<br>         O₃: 35.19 µg/m³<br>         SO₂: 0.08 µg/m³<br>         PM2.5: 1.05 µg/m³<br>         PM10: 2.27 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_3513e802d1fe49b9fe0dcbc2769cc1ca.setContent(html_caecf6bdb8d358d708a54a744f06d33a);
+            
+        
+
+        circle_marker_e915384f36475ae61907048a01bf5f77.bindPopup(popup_3513e802d1fe49b9fe0dcbc2769cc1ca)
+        ;
+
+        
+    
+    
+            var circle_marker_f25c2b0b2bddbb2fa15e3bd4ab913c6f = L.circleMarker(
+                [25.276987, 55.296249],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_026e6dc6797ea6ee84a08ab8d40d0936 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45ad811ff5494c0ebb3a2c7f5afcff79 = $(`<div id="html_45ad811ff5494c0ebb3a2c7f5afcff79" style="width: 100.0%; height: 100.0%;">         <b>Dubai</b><br>         Lat: 25.276987, Lon: 55.296249<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 4 (Poor ⚠️)<br>         OWM time: 2025-10-03 19:49:05<br><br>         CO: 211.83 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 8.13 µg/m³<br>         O₃: 122.03 µg/m³<br>         SO₂: 2.7 µg/m³<br>         PM2.5: 57.87 µg/m³<br>         PM10: 147.09 µg/m³<br>         NH₃: 0.19 µg/m³<br>         </div>`)[0];
+                popup_026e6dc6797ea6ee84a08ab8d40d0936.setContent(html_45ad811ff5494c0ebb3a2c7f5afcff79);
+            
+        
+
+        circle_marker_f25c2b0b2bddbb2fa15e3bd4ab913c6f.bindPopup(popup_026e6dc6797ea6ee84a08ab8d40d0936)
+        ;
+
+        
+    
+    
+            var circle_marker_9e72e94cbe8f1c98cce6026866ecb090 = L.circleMarker(
+                [55.7558, 37.6173],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_ee1e371594187b56db875a258dc9d9c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4d20b30a2ffb86f6acd93273847d74aa = $(`<div id="html_4d20b30a2ffb86f6acd93273847d74aa" style="width: 100.0%; height: 100.0%;">         <b>Moscow</b><br>         Lat: 55.7558, Lon: 37.6173<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:07<br><br>         CO: 156.72 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 9.72 µg/m³<br>         O₃: 49.71 µg/m³<br>         SO₂: 2.26 µg/m³<br>         PM2.5: 5.6 µg/m³<br>         PM10: 7.05 µg/m³<br>         NH₃: 0.78 µg/m³<br>         </div>`)[0];
+                popup_ee1e371594187b56db875a258dc9d9c1.setContent(html_4d20b30a2ffb86f6acd93273847d74aa);
+            
+        
+
+        circle_marker_9e72e94cbe8f1c98cce6026866ecb090.bindPopup(popup_ee1e371594187b56db875a258dc9d9c1)
+        ;
+
+        
+    
+    
+            var circle_marker_478db38cc0a94a55dad2736809ccb56c = L.circleMarker(
+                [40.4168, -3.7038],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_11888935a492f084bb601cbb29af3710 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5455e09f6c56872f1d283ef53904aeb = $(`<div id="html_c5455e09f6c56872f1d283ef53904aeb" style="width: 100.0%; height: 100.0%;">         <b>Madrid</b><br>         Lat: 40.4168, Lon: -3.7038<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:43:44<br><br>         CO: 92.38 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 1.17 µg/m³<br>         O₃: 78.36 µg/m³<br>         SO₂: 0.09 µg/m³<br>         PM2.5: 2.96 µg/m³<br>         PM10: 4.93 µg/m³<br>         NH₃: 2.23 µg/m³<br>         </div>`)[0];
+                popup_11888935a492f084bb601cbb29af3710.setContent(html_c5455e09f6c56872f1d283ef53904aeb);
+            
+        
+
+        circle_marker_478db38cc0a94a55dad2736809ccb56c.bindPopup(popup_11888935a492f084bb601cbb29af3710)
+        ;
+
+        
+    
+    
+            var circle_marker_63ff346b9c6357ab4ec9c4ebea382daa = L.circleMarker(
+                [43.65107, -79.347015],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_2d7029c57bd612cb1b4692af12479ae9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d06f59edc73868976cdbd34fb3e2f11e = $(`<div id="html_d06f59edc73868976cdbd34fb3e2f11e" style="width: 100.0%; height: 100.0%;">         <b>Toronto</b><br>         Lat: 43.65107, Lon: -79.347015<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:09<br><br>         CO: 196.28 µg/m³<br>         NO: 1.71 µg/m³<br>         NO₂: 8.22 µg/m³<br>         O₃: 87.88 µg/m³<br>         SO₂: 3.93 µg/m³<br>         PM2.5: 20.21 µg/m³<br>         PM10: 21.81 µg/m³<br>         NH₃: 1.34 µg/m³<br>         </div>`)[0];
+                popup_2d7029c57bd612cb1b4692af12479ae9.setContent(html_d06f59edc73868976cdbd34fb3e2f11e);
+            
+        
+
+        circle_marker_63ff346b9c6357ab4ec9c4ebea382daa.bindPopup(popup_2d7029c57bd612cb1b4692af12479ae9)
+        ;
+
+        
+    
+    
+            var circle_marker_a211128dda373af86eb6c2de56c88ca8 = L.circleMarker(
+                [19.4326, -99.1332],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_3631a018a6e5951c33650da92d894a6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_464a9ebdf42342c531707cd1b008d746 = $(`<div id="html_464a9ebdf42342c531707cd1b008d746" style="width: 100.0%; height: 100.0%;">         <b>Mexico City</b><br>         Lat: 19.4326, Lon: -99.1332<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:13<br><br>         CO: 431.62 µg/m³<br>         NO: 0.16 µg/m³<br>         NO₂: 4.65 µg/m³<br>         O₃: 71.47 µg/m³<br>         SO₂: 1.6 µg/m³<br>         PM2.5: 9.29 µg/m³<br>         PM10: 10.18 µg/m³<br>         NH₃: 0.91 µg/m³<br>         </div>`)[0];
+                popup_3631a018a6e5951c33650da92d894a6c.setContent(html_464a9ebdf42342c531707cd1b008d746);
+            
+        
+
+        circle_marker_a211128dda373af86eb6c2de56c88ca8.bindPopup(popup_3631a018a6e5951c33650da92d894a6c)
+        ;
+
+        
+    
+    
+            var circle_marker_73af804da333198a2136f2d0b0fe6e5b = L.circleMarker(
+                [34.6037, -58.3816],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_6cad1df8b4291f19f256da8fff4fefae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5b0cf963aa733c4d4489691e7dc1723 = $(`<div id="html_c5b0cf963aa733c4d4489691e7dc1723" style="width: 100.0%; height: 100.0%;">         <b>Buenos Aires</b><br>         Lat: 34.6037, Lon: -58.3816<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:14<br><br>         CO: 90.29 µg/m³<br>         NO: 0.02 µg/m³<br>         NO₂: 0.2 µg/m³<br>         O₃: 98.24 µg/m³<br>         SO₂: 0.11 µg/m³<br>         PM2.5: 2.99 µg/m³<br>         PM10: 14.75 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_6cad1df8b4291f19f256da8fff4fefae.setContent(html_c5b0cf963aa733c4d4489691e7dc1723);
+            
+        
+
+        circle_marker_73af804da333198a2136f2d0b0fe6e5b.bindPopup(popup_6cad1df8b4291f19f256da8fff4fefae)
+        ;
+
+        
+    
+    
+            var circle_marker_115d5de7a7915dd5cf7c93f5020e4e1a = L.circleMarker(
+                [-23.5505, -46.6333],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_3965ef3ffe1b49fd0ae379c431ffab66 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4232d3b62e627f9c551919797deb5476 = $(`<div id="html_4232d3b62e627f9c551919797deb5476" style="width: 100.0%; height: 100.0%;">         <b>São Paulo</b><br>         Lat: -23.5505, Lon: -46.6333<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:15<br><br>         CO: 146.03 µg/m³<br>         NO: 0.02 µg/m³<br>         NO₂: 1.83 µg/m³<br>         O₃: 84.37 µg/m³<br>         SO₂: 1.85 µg/m³<br>         PM2.5: 18.45 µg/m³<br>         PM10: 37.19 µg/m³<br>         NH₃: 0.44 µg/m³<br>         </div>`)[0];
+                popup_3965ef3ffe1b49fd0ae379c431ffab66.setContent(html_4232d3b62e627f9c551919797deb5476);
+            
+        
+
+        circle_marker_115d5de7a7915dd5cf7c93f5020e4e1a.bindPopup(popup_3965ef3ffe1b49fd0ae379c431ffab66)
+        ;
+
+        
+    
+    
+            var circle_marker_034f05e57b56f6ff894baff7138dedf4 = L.circleMarker(
+                [-26.2041, 28.0473],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_e370684902ec37e9a89a2d2ced9bb44e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1da2f7c571d131b38b71fa86a9bebae = $(`<div id="html_d1da2f7c571d131b38b71fa86a9bebae" style="width: 100.0%; height: 100.0%;">         <b>Johannesburg</b><br>         Lat: -26.2041, Lon: 28.0473<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:17<br><br>         CO: 176.08 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 6.13 µg/m³<br>         O₃: 64.51 µg/m³<br>         SO₂: 5.35 µg/m³<br>         PM2.5: 12.37 µg/m³<br>         PM10: 16.17 µg/m³<br>         NH₃: 4.42 µg/m³<br>         </div>`)[0];
+                popup_e370684902ec37e9a89a2d2ced9bb44e.setContent(html_d1da2f7c571d131b38b71fa86a9bebae);
+            
+        
+
+        circle_marker_034f05e57b56f6ff894baff7138dedf4.bindPopup(popup_e370684902ec37e9a89a2d2ced9bb44e)
+        ;
+
+        
+    
+    
+            var circle_marker_3854000679d28c90ccb2c5dc1e14f585 = L.circleMarker(
+                [-33.8688, 151.2093],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_0a878736973a99eefc4bb3f355817121 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_01cd71439713853b35a4f8cff1689fae = $(`<div id="html_01cd71439713853b35a4f8cff1689fae" style="width: 100.0%; height: 100.0%;">         <b>Sydney</b><br>         Lat: -33.8688, Lon: 151.2093<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:18<br><br>         CO: 71.02 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 0.65 µg/m³<br>         O₃: 39.94 µg/m³<br>         SO₂: 0.21 µg/m³<br>         PM2.5: 0.61 µg/m³<br>         PM10: 1.33 µg/m³<br>         NH₃: 0.05 µg/m³<br>         </div>`)[0];
+                popup_0a878736973a99eefc4bb3f355817121.setContent(html_01cd71439713853b35a4f8cff1689fae);
+            
+        
+
+        circle_marker_3854000679d28c90ccb2c5dc1e14f585.bindPopup(popup_0a878736973a99eefc4bb3f355817121)
+        ;
+
+        
+    
+    
+            var circle_marker_e14698377928a1a39c51d97fe7b3df7f = L.circleMarker(
+                [37.5665, 126.978],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_824d122f014848145d5fa61ebef779cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f9a186fc3bf57401c13c58c693609c3 = $(`<div id="html_9f9a186fc3bf57401c13c58c693609c3" style="width: 100.0%; height: 100.0%;">         <b>Seoul</b><br>         Lat: 37.5665, Lon: 126.978<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:45:56<br><br>         CO: 171.83 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 9.31 µg/m³<br>         O₃: 49.87 µg/m³<br>         SO₂: 1.23 µg/m³<br>         PM2.5: 4.08 µg/m³<br>         PM10: 4.78 µg/m³<br>         NH₃: 1.19 µg/m³<br>         </div>`)[0];
+                popup_824d122f014848145d5fa61ebef779cc.setContent(html_9f9a186fc3bf57401c13c58c693609c3);
+            
+        
+
+        circle_marker_e14698377928a1a39c51d97fe7b3df7f.bindPopup(popup_824d122f014848145d5fa61ebef779cc)
+        ;
+
+        
+    
+    
+            var circle_marker_029f602cea8447183c48238c97033475 = L.circleMarker(
+                [41.0082, 28.9784],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_9aae9f0d38129a98cf607e5bd6687138 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f19609ce64be8f25b1d0772c6622e677 = $(`<div id="html_f19609ce64be8f25b1d0772c6622e677" style="width: 100.0%; height: 100.0%;">         <b>Istanbul</b><br>         Lat: 41.0082, Lon: 28.9784<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:20<br><br>         CO: 124.41 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 3.19 µg/m³<br>         O₃: 77.22 µg/m³<br>         SO₂: 1.74 µg/m³<br>         PM2.5: 1.91 µg/m³<br>         PM10: 2.68 µg/m³<br>         NH₃: 1.46 µg/m³<br>         </div>`)[0];
+                popup_9aae9f0d38129a98cf607e5bd6687138.setContent(html_f19609ce64be8f25b1d0772c6622e677);
+            
+        
+
+        circle_marker_029f602cea8447183c48238c97033475.bindPopup(popup_9aae9f0d38129a98cf607e5bd6687138)
+        ;
+
+        
+    
+    
+            var circle_marker_6fe5860a86e25e53a9275805caaa1627 = L.circleMarker(
+                [1.3521, 103.8198],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_5425a0607177772e492e2472a0376528 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cbf03848153a5ed8268e243fea481c3b = $(`<div id="html_cbf03848153a5ed8268e243fea481c3b" style="width: 100.0%; height: 100.0%;">         <b>Singapore</b><br>         Lat: 1.3521, Lon: 103.8198<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:21<br><br>         CO: 157.28 µg/m³<br>         NO: 0.06 µg/m³<br>         NO₂: 0.64 µg/m³<br>         O₃: 8.64 µg/m³<br>         SO₂: 0.12 µg/m³<br>         PM2.5: 6.15 µg/m³<br>         PM10: 6.48 µg/m³<br>         NH₃: 0.78 µg/m³<br>         </div>`)[0];
+                popup_5425a0607177772e492e2472a0376528.setContent(html_cbf03848153a5ed8268e243fea481c3b);
+            
+        
+
+        circle_marker_6fe5860a86e25e53a9275805caaa1627.bindPopup(popup_5425a0607177772e492e2472a0376528)
+        ;
+
+        
+    
+    
+            var circle_marker_f27bd6725a176435a502379c79175b56 = L.circleMarker(
+                [22.3193, 114.1694],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_67fa9575b3baf017c249107c6a1a97fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_615f38790d5b7362c0ee255d8e371615 = $(`<div id="html_615f38790d5b7362c0ee255d8e371615" style="width: 100.0%; height: 100.0%;">         <b>Hong Kong</b><br>         Lat: 22.3193, Lon: 114.1694<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:22<br><br>         CO: 145.67 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 5.89 µg/m³<br>         O₃: 69.79 µg/m³<br>         SO₂: 10.91 µg/m³<br>         PM2.5: 20.57 µg/m³<br>         PM10: 28.9 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_67fa9575b3baf017c249107c6a1a97fd.setContent(html_615f38790d5b7362c0ee255d8e371615);
+            
+        
+
+        circle_marker_f27bd6725a176435a502379c79175b56.bindPopup(popup_67fa9575b3baf017c249107c6a1a97fd)
+        ;
+
+        
+    
+    
+            var circle_marker_ccf8195eddab09a2b2657653d0110879 = L.circleMarker(
+                [13.7563, 100.5018],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_0abb7ae3587fdcc12e4925a2e608a5d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_701f9826ebf305c3f0e4c131414af41c = $(`<div id="html_701f9826ebf305c3f0e4c131414af41c" style="width: 100.0%; height: 100.0%;">         <b>Bangkok</b><br>         Lat: 13.7563, Lon: 100.5018<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:24<br><br>         CO: 152.62 µg/m³<br>         NO: 0.02 µg/m³<br>         NO₂: 0.65 µg/m³<br>         O₃: 15.31 µg/m³<br>         SO₂: 0.33 µg/m³<br>         PM2.5: 7.89 µg/m³<br>         PM10: 8.73 µg/m³<br>         NH₃: 0.69 µg/m³<br>         </div>`)[0];
+                popup_0abb7ae3587fdcc12e4925a2e608a5d5.setContent(html_701f9826ebf305c3f0e4c131414af41c);
+            
+        
+
+        circle_marker_ccf8195eddab09a2b2657653d0110879.bindPopup(popup_0abb7ae3587fdcc12e4925a2e608a5d5)
+        ;
+
+        
+    
+    
+            var circle_marker_dda0b6a47aec2b194d843bce6a0bb3ad = L.circleMarker(
+                [-1.2921, 36.8219],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_b26018cbd4451f4ceaade1d5699510c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0a744510096a222c17fd9c1b5a7867f7 = $(`<div id="html_0a744510096a222c17fd9c1b5a7867f7" style="width: 100.0%; height: 100.0%;">         <b>Nairobi</b><br>         Lat: -1.2921, Lon: 36.8219<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:25<br><br>         CO: 124.93 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 0.49 µg/m³<br>         O₃: 63.14 µg/m³<br>         SO₂: 0.11 µg/m³<br>         PM2.5: 2.85 µg/m³<br>         PM10: 3.77 µg/m³<br>         NH₃: 0.9 µg/m³<br>         </div>`)[0];
+                popup_b26018cbd4451f4ceaade1d5699510c1.setContent(html_0a744510096a222c17fd9c1b5a7867f7);
+            
+        
+
+        circle_marker_dda0b6a47aec2b194d843bce6a0bb3ad.bindPopup(popup_b26018cbd4451f4ceaade1d5699510c1)
+        ;
+
+        
+    
+    
+            var circle_marker_acc4c6adac1401778cd6dab10e1a218a = L.circleMarker(
+                [3.139, 101.6869],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_81c1e7d8ff77276f5d2ceeb533cee2a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d4ecde9383c039fad8ec31dd27493a0 = $(`<div id="html_0d4ecde9383c039fad8ec31dd27493a0" style="width: 100.0%; height: 100.0%;">         <b>Kuala Lumpur</b><br>         Lat: 3.139, Lon: 101.6869<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:26<br><br>         CO: 287.18 µg/m³<br>         NO: 0.01 µg/m³<br>         NO₂: 3.83 µg/m³<br>         O₃: 23.43 µg/m³<br>         SO₂: 0.9 µg/m³<br>         PM2.5: 7.26 µg/m³<br>         PM10: 7.97 µg/m³<br>         NH₃: 0.71 µg/m³<br>         </div>`)[0];
+                popup_81c1e7d8ff77276f5d2ceeb533cee2a2.setContent(html_0d4ecde9383c039fad8ec31dd27493a0);
+            
+        
+
+        circle_marker_acc4c6adac1401778cd6dab10e1a218a.bindPopup(popup_81c1e7d8ff77276f5d2ceeb533cee2a2)
+        ;
+
+        
+    
+    
+            var circle_marker_667219d204d1fa15832972aa3705d835 = L.circleMarker(
+                [41.8781, -87.6298],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_ed199b0386650274fdfa7be5a969dd5c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_133b01c230691a925f315f87883c2542 = $(`<div id="html_133b01c230691a925f315f87883c2542" style="width: 100.0%; height: 100.0%;">         <b>Chicago</b><br>         Lat: 41.8781, Lon: -87.6298<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 3 (Moderate 😐 (Unhealthy for sensitive))<br>         OWM time: 2025-10-03 19:49:27<br><br>         CO: 121.6 µg/m³<br>         NO: 0.1 µg/m³<br>         NO₂: 0.78 µg/m³<br>         O₃: 108.88 µg/m³<br>         SO₂: 2.23 µg/m³<br>         PM2.5: 11.77 µg/m³<br>         PM10: 12.38 µg/m³<br>         NH₃: 0.02 µg/m³<br>         </div>`)[0];
+                popup_ed199b0386650274fdfa7be5a969dd5c.setContent(html_133b01c230691a925f315f87883c2542);
+            
+        
+
+        circle_marker_667219d204d1fa15832972aa3705d835.bindPopup(popup_ed199b0386650274fdfa7be5a969dd5c)
+        ;
+
+        
+    
+    
+            var circle_marker_ba5abeb2abceb7e59904f5e489ea0c3c = L.circleMarker(
+                [37.7749, -122.4194],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_bf4d83cc87dc5b2af3290d4862c10dc4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0bd9fa294017b9555f811f66c3a72d60 = $(`<div id="html_0bd9fa294017b9555f811f66c3a72d60" style="width: 100.0%; height: 100.0%;">         <b>San Francisco</b><br>         Lat: 37.7749, Lon: -122.4194<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:28<br><br>         CO: 95.56 µg/m³<br>         NO: 0.06 µg/m³<br>         NO₂: 0.29 µg/m³<br>         O₃: 85.05 µg/m³<br>         SO₂: 0.45 µg/m³<br>         PM2.5: 1.99 µg/m³<br>         PM10: 8.65 µg/m³<br>         NH₃: 0 µg/m³<br>         </div>`)[0];
+                popup_bf4d83cc87dc5b2af3290d4862c10dc4.setContent(html_0bd9fa294017b9555f811f66c3a72d60);
+            
+        
+
+        circle_marker_ba5abeb2abceb7e59904f5e489ea0c3c.bindPopup(popup_bf4d83cc87dc5b2af3290d4862c10dc4)
+        ;
+
+        
+    
+    
+            var circle_marker_5c2b0fba35b2cc1c0f80d4f0f919fdb5 = L.circleMarker(
+                [55.6761, 12.5683],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_f9f86cb12f4ece83233bc76c7c9e808e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c0634b95a5257346cd79b7d66b8555e = $(`<div id="html_0c0634b95a5257346cd79b7d66b8555e" style="width: 100.0%; height: 100.0%;">         <b>Copenhagen</b><br>         Lat: 55.6761, Lon: 12.5683<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:29<br><br>         CO: 122.6 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 3.9 µg/m³<br>         O₃: 80.57 µg/m³<br>         SO₂: 1.68 µg/m³<br>         PM2.5: 5.44 µg/m³<br>         PM10: 6.1 µg/m³<br>         NH₃: 2.39 µg/m³<br>         </div>`)[0];
+                popup_f9f86cb12f4ece83233bc76c7c9e808e.setContent(html_0c0634b95a5257346cd79b7d66b8555e);
+            
+        
+
+        circle_marker_5c2b0fba35b2cc1c0f80d4f0f919fdb5.bindPopup(popup_f9f86cb12f4ece83233bc76c7c9e808e)
+        ;
+
+        
+    
+    
+            var circle_marker_e1a86b030ab3f28865489bb243e124e9 = L.circleMarker(
+                [52.3676, 4.9041],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_9d4ae79c4237dda5d96d8390146abbd2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4dd00a0c5e210f41841f59ad37895435 = $(`<div id="html_4dd00a0c5e210f41841f59ad37895435" style="width: 100.0%; height: 100.0%;">         <b>Amsterdam</b><br>         Lat: 52.3676, Lon: 4.9041<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 2 (Fair 🙂)<br>         OWM time: 2025-10-03 19:49:31<br><br>         CO: 138.12 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 9.05 µg/m³<br>         O₃: 68.45 µg/m³<br>         SO₂: 1.16 µg/m³<br>         PM2.5: 5.57 µg/m³<br>         PM10: 5.75 µg/m³<br>         NH₃: 0.73 µg/m³<br>         </div>`)[0];
+                popup_9d4ae79c4237dda5d96d8390146abbd2.setContent(html_4dd00a0c5e210f41841f59ad37895435);
+            
+        
+
+        circle_marker_e1a86b030ab3f28865489bb243e124e9.bindPopup(popup_9d4ae79c4237dda5d96d8390146abbd2)
+        ;
+
+        
+    
+    
+            var circle_marker_ad6aa94272257dcff94e028c39eeefa0 = L.circleMarker(
+                [50.8503, 4.3517],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+    
+        var popup_5729eeb4da5a826cc0cf764a8a0f8b3e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2573bcf902ff494777f74512143ef16e = $(`<div id="html_2573bcf902ff494777f74512143ef16e" style="width: 100.0%; height: 100.0%;">         <b>Brussels</b><br>         Lat: 50.8503, Lon: 4.3517<br><br>         <b>OpenWeatherMap Data</b><br>         AQI index (1-5): 1 (Good ✅)<br>         OWM time: 2025-10-03 19:49:32<br><br>         CO: 138.35 µg/m³<br>         NO: 0 µg/m³<br>         NO₂: 5.36 µg/m³<br>         O₃: 58.24 µg/m³<br>         SO₂: 0.24 µg/m³<br>         PM2.5: 7.08 µg/m³<br>         PM10: 7.24 µg/m³<br>         NH₃: 0.6 µg/m³<br>         </div>`)[0];
+                popup_5729eeb4da5a826cc0cf764a8a0f8b3e.setContent(html_2573bcf902ff494777f74512143ef16e);
+            
+        
+
+        circle_marker_ad6aa94272257dcff94e028c39eeefa0.bindPopup(popup_5729eeb4da5a826cc0cf764a8a0f8b3e)
+        ;
+
+        
+    
+    
+            var heat_map_af37a772a91306ba9a1f65d082783881 = L.heatLayer(
+                [[30.0444, 31.2357, 2], [31.2001, 29.9187, 2], [30.0131, 31.2089, 2], [30.5523, 31.009, 2], [30.6427964, 31.1738102, 2], [24.0889, 32.8998, 3], [27.1801, 31.1837, 2], [31.0364, 31.3807, 2], [30.7865, 31.0004, 2], [40.7128, -74.006, 3], [34.0522, -118.2437, 2], [51.5074, -0.1278, 2], [48.8566, 2.3522, 2], [52.52, 13.405, 1], [41.9028, 12.4964, 3], [35.6762, 139.6503, 2], [39.9042, 116.4074, 5], [19.076, 72.8777, 1], [25.276987, 55.296249, 4], [55.7558, 37.6173, 1], [40.4168, -3.7038, 2], [43.65107, -79.347015, 2], [19.4326, -99.1332, 2], [34.6037, -58.3816, 2], [-23.5505, -46.6333, 2], [-26.2041, 28.0473, 2], [-33.8688, 151.2093, 1], [37.5665, 126.978, 1], [41.0082, 28.9784, 2], [1.3521, 103.8198, 1], [22.3193, 114.1694, 2], [13.7563, 100.5018, 1], [-1.2921, 36.8219, 2], [3.139, 101.6869, 1], [41.8781, -87.6298, 3], [37.7749, -122.4194, 2], [55.6761, 12.5683, 2], [52.3676, 4.9041, 2], [50.8503, 4.3517, 1]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 6,
+  "radius": 15,
+  "blur": 10,
+}
+            );
+        
+    
+            heat_map_af37a772a91306ba9a1f65d082783881.addTo(map_3acb2ac7c8214c7a025a0e5a3b46f048);
+        
+</script>
+</html>

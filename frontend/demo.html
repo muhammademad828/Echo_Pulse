@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1><a href="index.html">EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="demo.html" class="active">Demo</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-primary" onclick="window.location.href='register.html'">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Section -->
+    <section class="demo-section">
+        <div class="container">
+            <h1 class="demo-title">Try EcoPulse Demo</h1>
+            <p class="demo-subtitle">Experience real-time air quality monitoring without creating an account</p>
+
+            <!-- Search Bar -->
+            <div class="demo-search">
+                <input type="text" id="demoSearch" placeholder="Search for any city..." onkeypress="handleDemoSearchKeypress(event)">
+                <button class="btn btn-primary" onclick="demoSearchCity()">🔍 Search</button>
+                <button class="btn btn-secondary" onclick="useMyLocation()">📍 Use My Location</button>
+            </div>
+
+            <!-- Demo Content -->
+            <div class="demo-content">
+                <!-- Current Air Quality -->
+                <div class="demo-card demo-card-large">
+                    <h2>Air quality in <span id="demoCity">Cairo, Egypt</span></h2>
+                    <div class="aqi-display">
+                        <div class="aqi-gauge">
+                            <svg viewBox="0 0 200 120" class="gauge-svg">
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e0e0e0" stroke-width="20" stroke-linecap="round"/>
+                                <path id="demoGaugeProgress" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#4caf50" stroke-width="20" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                                <text x="100" y="80" text-anchor="middle" class="gauge-value" id="demoGaugeValue">--</text>
+                                <text x="100" y="100" text-anchor="middle" class="gauge-label">AQI</text>
+                            </svg>
+                        </div>
+                        <div class="aqi-info">
+                            <div class="aqi-status">
+                                <span class="status-icon" id="demoStatusIcon">🌤️</span>
+                                <span id="demoAqiQuality">Loading...</span>
+                            </div>
+                            <p class="aqi-update">Updated: <span id="demoLastUpdate">--</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pollutants -->
+                <div class="demo-card">
+                    <h3>Pollutant Concentrations</h3>
+                    <div class="pollutants-list" id="demoPollutants">
+                        <div class="pollutant-item">
+                            <span class="pollutant-name">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="demo-card demo-card-full">
+                    <h3>Location Map</h3>
+                    <div id="demoMap" class="demo-map-large"></div>
+                </div>
+
+                <!-- Health Recommendations -->
+                <div class="demo-card demo-card-full">
+                    <h3>Health Recommendations</h3>
+                    <div id="demoRecommendations" class="recommendations-list">
+                        <div class="recommendation-item">
+                            <span class="rec-icon">⏳</span>
+                            <span>Loading recommendations...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="demo-cta">
+                <h2>Want to track multiple cities and get alerts?</h2>
+                <button class="btn btn-primary btn-lg" onclick="window.location.href='register.html'">Create Free Account</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EcoPulse</h3>
+                    <p>From EarthData to Action: Cloud Computing with Earth Observation Data for Predicting Cleaner, Safer Skies</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="demo.html">Demo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>All rights reserved © 2025 EcoPulse</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>

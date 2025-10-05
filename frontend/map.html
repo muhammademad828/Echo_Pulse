@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Map - EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <h1><a href="index.html">🌍 EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="map.html" class="active">Map</a></li>
+                <li><a href="air_quality_cities_heatmap.html">Heatmap</a></li>
+                <li><a href="weather_forecast.html">Weather</a></li>
+                <li><a href="co2_info.html">CO₂ Info</a></li>
+                <li><a href="chatbot.html">Echo Bot</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Map Container -->
+    <div class="map-page-container">
+        <div class="map-sidebar">
+            <div class="sidebar-header">
+                <h2>Air Quality Map</h2>
+                <p>Click on markers to view details</p>
+            </div>
+
+            <div class="search-section">
+                <input type="text" id="mapSearch" placeholder="Search location..." onkeypress="handleMapSearchKeypress(event)">
+                <button class="btn btn-primary btn-block" onclick="searchLocation()">Search</button>
+            </div>
+
+            <div class="map-legend">
+                <h3>AQI Legend</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #00e400;"></span>
+                        <span>Good (0-50)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #ffff00;"></span>
+                        <span>Moderate (51-100)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #ff7e00;"></span>
+                        <span>Unhealthy for Sensitive (101-150)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #ff0000;"></span>
+                        <span>Unhealthy (151-200)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #8f3f97;"></span>
+                        <span>Very Unhealthy (201-300)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #7e0023;"></span>
+                        <span>Hazardous (301+)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selected-location" id="selectedLocation" style="display: none;">
+                <h3>Selected Location</h3>
+                <div id="locationDetails"></div>
+            </div>
+        </div>
+
+        <div class="map-main">
+            <div id="mainMap" class="full-map"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>

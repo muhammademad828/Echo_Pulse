@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Care - EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .agriculture-page {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            padding: 20px;
+        }
+
+        .agriculture-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(244, 224, 77, 0.1) 0%, transparent 100%);
+            border-radius: 16px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .location-selector {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .location-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .location-input input {
+            flex: 1;
+            padding: 12px 20px;
+            background: var(--darker-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(244, 224, 77, 0.2);
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .info-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .info-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .forecast-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .forecast-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .forecast-day {
+            background: var(--darker-bg);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .forecast-day-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .forecast-icon {
+            font-size: 2.5rem;
+            margin: 15px 0;
+        }
+
+        .forecast-temp {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .forecast-rain {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .recommendations {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .recommendation-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: var(--darker-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .recommendation-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendation-text {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .alert-box {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .alert-box.danger {
+            background: rgba(220, 53, 69, 0.1);
+            border-color: #dc3545;
+        }
+
+        .alert-box.success {
+            background: rgba(40, 167, 69, 0.1);
+            border-color: #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="echopulse.jpg" alt="EcoPulse Logo" style="height: 40px; border-radius: 8px;">
+                <h1><a href="index.html">EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="air_quality_cities_heatmap.html">Heatmap</a></li>
+                <li><a href="weather_forecast.html">Weather</a></li>
+                <li><a href="agriculture.html" class="active">Agriculture</a></li>
+                <li><a href="co2_info.html">CO₂ Info</a></li>
+                <li><a href="chatbot.html">Echo Bot</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="agriculture-page">
+        <div class="agriculture-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><i class="fas fa-tractor"></i> Agricultural Care & Livestock Management</h1>
+                <p>Weather forecasts, environmental conditions, and recommendations for crops and livestock</p>
+            </div>
+
+            <!-- Location Selector -->
+            <div class="location-selector">
+                <div class="location-input">
+                    <input type="text" id="locationInput" placeholder="Enter your location (e.g., Cairo, Egypt)" value="">
+                    <button class="btn btn-primary" onclick="loadAgricultureData()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button class="btn btn-secondary" onclick="useMyLocation()">
+                        <i class="fas fa-map-marker-alt"></i> Use My Location
+                    </button>
+                </div>
+                <p style="text-align: center; margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Click "Use My Location" for accurate local data
+                </p>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" style="text-align: center; padding: 40px; display: none;">
+                <div class="spinner"></div>
+                <p>Loading agricultural data...</p>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alerts"></div>
+
+            <!-- Current Conditions -->
+            <div class="info-grid" id="currentConditions">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Weather Forecast -->
+            <div class="forecast-section">
+                <h2 class="forecast-title">
+                    <i class="fas fa-calendar-week"></i>
+                    7-Day Weather Forecast
+                </h2>
+                <div class="forecast-grid" id="weatherForecast">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Agricultural Recommendations -->
+            <div class="recommendations">
+                <h2 class="forecast-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Agricultural Recommendations
+                </h2>
+                <div id="recommendationsContainer">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Crop Calendar -->
+            <div class="forecast-section" style="margin-top: 30px;">
+                <h2 class="forecast-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Seasonal Crop Calendar
+                </h2>
+                <div id="cropCalendar" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Soil Conditions -->
+            <div class="recommendations" style="margin-top: 30px;">
+                <h2 class="forecast-title">
+                    <i class="fas fa-seedling"></i>
+                    Soil & Growing Conditions
+                </h2>
+                <div id="soilConditions">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Livestock Care -->
+            <div class="recommendations" style="margin-top: 30px;">
+                <h2 class="forecast-title">
+                    <i class="fas fa-horse"></i>
+                    Livestock Care Guidelines
+                </h2>
+                <div id="livestockCare">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Pest & Disease Alerts -->
+            <div class="recommendations" style="margin-top: 30px;">
+                <h2 class="forecast-title">
+                    <i class="fas fa-bug"></i>
+                    Pest & Disease Risk Assessment
+                </h2>
+                <div id="pestAlerts">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- AgRecycle App Promotion -->
+            <div class="recommendations" style="margin-top: 40px; background: linear-gradient(135deg, #e8f5f0 0%, #d4ede3 100%); border: 2px solid var(--primary-color);">
+                <h2 class="forecast-title" style="color: var(--text-primary);">
+                    <i class="fas fa-recycle"></i>
+                    Don't Waste Your Agricultural Waste - Profit From It!
+                </h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;" class="app-promo-grid">
+                    <div>
+                        <h3 style="font-size: 1.8rem; color: var(--primary-color); margin-bottom: 15px;">AgRecycle</h3>
+                        <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: var(--text-primary);">
+                            Turn your agricultural waste into income! AgRecycle helps you:
+                        </p>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
+                            <li style="padding: 10px 0; font-size: 1rem; color: var(--text-primary);">
+                                <i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 10px;"></i>
+                                Recycle agricultural waste
+                            </li>
+                            <li style="padding: 10px 0; font-size: 1rem; color: var(--text-primary);">
+                                <i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 10px;"></i>
+                                Connect with recycling centers
+                            </li>
+                            <li style="padding: 10px 0; font-size: 1rem; color: var(--text-primary);">
+                                <i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 10px;"></i>
+                                Earn rewards for sustainable practices
+                            </li>
+                            <li style="padding: 10px 0; font-size: 1rem; color: var(--text-primary);">
+                                <i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 10px;"></i>
+                                Compete on the leaderboard
+                            </li>
+                        </ul>
+                        <a href="https://eco-pulse-copy-54553a43.base44.app/Leaderboard" target="_blank" class="btn btn-primary btn-lg" style="display: inline-flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-external-link-alt"></i>
+                            Explore AgRecycle
+                        </a>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="app_logo.jpg" alt="AgRecycle App" style="max-width: 100%; height: auto; border-radius: 20px; box-shadow: 0 10px 40px rgba(17, 180, 117, 0.3); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin-top: 20px; font-size: 1.1rem; color: var(--text-primary);">
+                            <i class="fas fa-trophy" style="color: var(--primary-color);"></i>
+                            Check out our <strong style="color: var(--primary-color);">Leaderboard</strong> and see top contributors!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const WEATHER_API_KEY = '1b20e33d115c41419fb194414250410';
+        const WEATHER_API_BASE = 'https://api.weatherapi.com/v1';
+        
+        // Test API connection
+        console.log('Weather API Key:', WEATHER_API_KEY);
+        console.log('Weather API Base:', WEATHER_API_BASE);
+
+        let currentLocation = 'Cairo';
+
+        // Load agriculture data
+        async function loadAgricultureData() {
+            let location = document.getElementById('locationInput').value.trim();
+            
+            // If empty, use current location or default to Cairo
+            if (!location) {
+                location = currentLocation || 'Cairo';
+            }
+            
+            currentLocation = location;
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('alerts').innerHTML = `
+                <div class="alert-box" style="background: rgba(17, 180, 117, 0.1); border-color: #11b475;">
+                    <i class="fas fa-spinner fa-spin"></i> Loading weather data for ${location}...
+                </div>
+            `;
+            
+            try {
+                // Encode location for URL
+                const encodedLocation = encodeURIComponent(location);
+                const url = `${WEATHER_API_BASE}/forecast.json?key=${WEATHER_API_KEY}&q=${encodedLocation}&days=7&aqi=yes`;
+                
+                console.log('Fetching weather data from:', url);
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    console.error('API Error:', errorData);
+                    throw new Error(errorData.error?.message || 'Location not found');
+                }
+                
+                const data = await response.json();
+                console.log('Weather data received:', data);
+                
+                // Clear alerts on success
+                document.getElementById('alerts').innerHTML = `
+                    <div class="alert-box success">
+                        <i class="fas fa-check-circle"></i> Data loaded successfully for ${data.location.name}, ${data.location.country}
+                    </div>
+                `;
+                
+                displayCurrentConditions(data);
+                displayWeatherForecast(data.forecast.forecastday);
+                displayRecommendations(data);
+                displayCropCalendar(data);
+                displaySoilConditions(data);
+                displayLivestockCare(data);
+                displayPestAlerts(data);
+                checkAlerts(data);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                
+                // Check if it's a CORS or network error
+                if (error.message === 'Failed to fetch' || error.name === 'TypeError') {
+                    document.getElementById('alerts').innerHTML = `
+                        <div class="alert-box danger">
+                            <strong><i class="fas fa-exclamation-circle"></i> Connection Error:</strong><br>
+                            Unable to connect to weather service. This might be due to:<br>
+                            <ul style="margin: 10px 0; padding-left: 20px;">
+                                <li>Network connectivity issues</li>
+                                <li>API service is temporarily unavailable</li>
+                                <li>CORS policy restrictions</li>
+                            </ul>
+                            <small>Please check your internet connection and try again.</small>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('alerts').innerHTML = `
+                        <div class="alert-box danger">
+                            <strong><i class="fas fa-exclamation-circle"></i> Error:</strong> 
+                            ${error.message || 'Could not load data for this location.'}<br>
+                            <small>Please try: City name (e.g., "London"), Coordinates (e.g., "30.0444,31.2357"), or Zip code</small>
+                        </div>
+                    `;
+                }
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Use current location
+        function useMyLocation() {
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by your browser');
+                // Fallback to Cairo
+                document.getElementById('locationInput').value = 'Cairo';
+                loadAgricultureData();
+                return;
+            }
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('alerts').innerHTML = `
+                <div class="alert-box" style="background: rgba(17, 180, 117, 0.1); border-color: #11b475;">
+                    <i class="fas fa-map-marker-alt"></i> Detecting your location...
+                </div>
+            `;
+            
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    // Use coordinates directly for API
+                    currentLocation = `${lat},${lon}`;
+                    document.getElementById('locationInput').value = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+                    
+                    document.getElementById('alerts').innerHTML = `
+                        <div class="alert-box success">
+                            <i class="fas fa-check-circle"></i> Location detected successfully!
+                        </div>
+                    `;
+                    
+                    await loadAgricultureData();
+                },
+                (error) => {
+                    document.getElementById('loading').style.display = 'none';
+                    let errorMessage = 'Unable to get your location. ';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage += 'Please allow location access in your browser settings.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage += 'Location information is unavailable.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage += 'Location request timed out.';
+                            break;
+                        default:
+                            errorMessage += 'An unknown error occurred.';
+                    }
+                    
+                    document.getElementById('alerts').innerHTML = `
+                        <div class="alert-box" style="background: rgba(255, 193, 7, 0.1); border-color: #ffc107;">
+                            <strong><i class="fas fa-exclamation-triangle"></i> Location Error:</strong><br>
+                            ${errorMessage}<br>
+                            <small>Loading default location (Cairo) instead...</small>
+                        </div>
+                    `;
+                    
+                    console.error('Geolocation error:', error);
+                    
+                    // Fallback to Cairo
+                    document.getElementById('locationInput').value = 'Cairo';
+                    currentLocation = 'Cairo';
+                    loadAgricultureData();
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        // Display current conditions
+        function displayCurrentConditions(data) {
+            const current = data.current;
+            const location = data.location;
+            
+            const html = `
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon"><i class="fas fa-thermometer-half"></i></div>
+                        <div class="info-title">Temperature</div>
+                    </div>
+                    <div class="info-value">${Math.round(current.temp_c)}°C</div>
+                    <div class="info-description">Feels like ${Math.round(current.feelslike_c)}°C</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon"><i class="fas fa-tint"></i></div>
+                        <div class="info-title">Humidity</div>
+                    </div>
+                    <div class="info-value">${current.humidity}%</div>
+                    <div class="info-description">Current moisture level in the air</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon"><i class="fas fa-cloud-rain"></i></div>
+                        <div class="info-title">Precipitation</div>
+                    </div>
+                    <div class="info-value">${current.precip_mm} mm</div>
+                    <div class="info-description">Rainfall in last hour</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon"><i class="fas fa-wind"></i></div>
+                        <div class="info-title">Wind Speed</div>
+                    </div>
+                    <div class="info-value">${current.wind_kph} km/h</div>
+                    <div class="info-description">Direction: ${current.wind_dir}</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon"><i class="fas fa-sun"></i></div>
+                        <div class="info-title">UV Index</div>
+                    </div>
+                    <div class="info-value">${current.uv}</div>
+                    <div class="info-description">${getUVDescription(current.uv)}</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-icon"><i class="fas fa-eye"></i></div>
+                        <div class="info-title">Visibility</div>
+                    </div>
+                    <div class="info-value">${current.vis_km} km</div>
+                    <div class="info-description">Current visibility range</div>
+                </div>
+            `;
+            
+            document.getElementById('currentConditions').innerHTML = html;
+        }
+
+        // Display weather forecast
+        function displayWeatherForecast(days) {
+            const html = days.map((day, index) => {
+                const date = new Date(day.date);
+                const dayName = index === 0 ? 'Today' : date.toLocaleDateString('en-US', { weekday: 'short' });
+                
+                return `
+                    <div class="forecast-day">
+                        <div class="forecast-day-name">${dayName}</div>
+                        <div class="forecast-icon">${getWeatherIcon(day.day.condition.text)}</div>
+                        <div class="forecast-temp">${Math.round(day.day.maxtemp_c)}° / ${Math.round(day.day.mintemp_c)}°</div>
+                        <div class="forecast-rain">
+                            <i class="fas fa-cloud-rain"></i> ${day.day.daily_chance_of_rain}%
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('weatherForecast').innerHTML = html;
+        }
+
+        // Display recommendations
+        function displayRecommendations(data) {
+            const current = data.current;
+            const forecast = data.forecast.forecastday;
+            const recommendations = [];
+            
+            // Temperature recommendations
+            if (current.temp_c > 35) {
+                recommendations.push({
+                    icon: 'fa-temperature-high',
+                    title: 'High Temperature Alert',
+                    text: 'Provide extra water for livestock. Consider shade for animals. Avoid working during peak heat hours (12 PM - 4 PM).'
+                });
+            } else if (current.temp_c < 10) {
+                recommendations.push({
+                    icon: 'fa-temperature-low',
+                    title: 'Low Temperature Warning',
+                    text: 'Protect sensitive crops from frost. Ensure livestock have warm shelter. Consider heating for young animals.'
+                });
+            }
+            
+            // Rain recommendations
+            const rainChance = forecast[0].day.daily_chance_of_rain;
+            if (rainChance > 70) {
+                recommendations.push({
+                    icon: 'fa-cloud-rain',
+                    title: 'Heavy Rain Expected',
+                    text: 'Delay irrigation. Ensure proper drainage in fields. Protect harvested crops. Move livestock to covered areas.'
+                });
+            } else if (rainChance < 20 && current.humidity < 40) {
+                recommendations.push({
+                    icon: 'fa-tint',
+                    title: 'Dry Conditions',
+                    text: 'Increase irrigation frequency. Monitor soil moisture levels. Provide extra water for livestock.'
+                });
+            }
+            
+            // Wind recommendations
+            if (current.wind_kph > 40) {
+                recommendations.push({
+                    icon: 'fa-wind',
+                    title: 'Strong Winds',
+                    text: 'Secure loose equipment and structures. Delay pesticide/fertilizer application. Protect young plants.'
+                });
+            }
+            
+            // UV recommendations
+            if (current.uv > 7) {
+                recommendations.push({
+                    icon: 'fa-sun',
+                    title: 'High UV Index',
+                    text: 'Protect workers with sun protection. Consider shade cloth for sensitive crops. Ensure animals have access to shade.'
+                });
+            }
+            
+            // Humidity recommendations
+            if (current.humidity > 80) {
+                recommendations.push({
+                    icon: 'fa-water',
+                    title: 'High Humidity',
+                    text: 'Monitor for fungal diseases in crops. Ensure good ventilation for livestock. Check stored grains for moisture.'
+                });
+            }
+            
+            // General recommendations
+            recommendations.push({
+                icon: 'fa-seedling',
+                title: 'Optimal Planting Conditions',
+                text: `Current conditions are ${current.temp_c > 15 && current.temp_c < 30 && current.humidity > 40 && current.humidity < 70 ? 'GOOD' : 'MODERATE'} for planting. Temperature: ${Math.round(current.temp_c)}°C, Humidity: ${current.humidity}%`
+            });
+            
+            const html = recommendations.map(rec => `
+                <div class="recommendation-item">
+                    <div class="recommendation-title">
+                        <i class="fas ${rec.icon}"></i>
+                        ${rec.title}
+                    </div>
+                    <div class="recommendation-text">${rec.text}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('recommendationsContainer').innerHTML = html;
+        }
+
+        // Check for alerts
+        function checkAlerts(data) {
+            const current = data.current;
+            const alerts = [];
+            
+            if (current.temp_c > 40) {
+                alerts.push({
+                    type: 'danger',
+                    message: '<strong>Extreme Heat Warning!</strong> Take immediate action to protect crops and livestock.'
+                });
+            }
+            
+            if (current.temp_c < 5) {
+                alerts.push({
+                    type: 'danger',
+                    message: '<strong>Frost Warning!</strong> Protect sensitive crops immediately.'
+                });
+            }
+            
+            if (data.forecast.forecastday[0].day.daily_chance_of_rain > 80) {
+                alerts.push({
+                    type: 'warning',
+                    message: '<strong>Heavy Rain Alert!</strong> Prepare drainage and protect harvested crops.'
+                });
+            }
+            
+            if (current.wind_kph > 50) {
+                alerts.push({
+                    type: 'warning',
+                    message: '<strong>Strong Wind Alert!</strong> Secure equipment and structures.'
+                });
+            }
+            
+            if (alerts.length === 0) {
+                alerts.push({
+                    type: 'success',
+                    message: '<strong>Good Conditions!</strong> Weather is favorable for agricultural activities.'
+                });
+            }
+            
+            const html = alerts.map(alert => `
+                <div class="alert-box ${alert.type}">
+                    <i class="fas fa-${alert.type === 'danger' ? 'exclamation-triangle' : alert.type === 'warning' ? 'exclamation-circle' : 'check-circle'}"></i>
+                    ${alert.message}
+                </div>
+            `).join('');
+            
+            document.getElementById('alerts').innerHTML = html;
+        }
+
+        // Helper functions
+        function getWeatherIcon(condition) {
+            const lower = condition.toLowerCase();
+            if (lower.includes('sunny') || lower.includes('clear')) return '☀️';
+            if (lower.includes('partly cloudy')) return '⛅';
+            if (lower.includes('cloudy')) return '☁️';
+            if (lower.includes('rain')) return '🌧️';
+            if (lower.includes('thunder')) return '⛈️';
+            if (lower.includes('snow')) return '❄️';
+            return '🌤️';
+        }
+
+        function getUVDescription(uv) {
+            if (uv <= 2) return 'Low';
+            if (uv <= 5) return 'Moderate';
+            if (uv <= 7) return 'High';
+            if (uv <= 10) return 'Very High';
+            return 'Extreme';
+        }
+
+        // Display crop calendar
+        function displayCropCalendar(data) {
+            const current = data.current;
+            const month = new Date().getMonth();
+            
+            const crops = [
+                { name: 'Wheat', icon: '🌾', season: 'Winter', months: [10, 11, 0, 1, 2], temp: '15-25°C' },
+                { name: 'Corn', icon: '🌽', season: 'Summer', months: [3, 4, 5, 6], temp: '20-30°C' },
+                { name: 'Rice', icon: '🌾', season: 'Summer', months: [4, 5, 6, 7], temp: '25-35°C' },
+                { name: 'Tomatoes', icon: '🍅', season: 'Spring/Summer', months: [2, 3, 4, 5, 6], temp: '20-30°C' },
+                { name: 'Potatoes', icon: '🥔', season: 'Spring/Fall', months: [2, 3, 8, 9], temp: '15-25°C' },
+                { name: 'Cotton', icon: '☁️', season: 'Summer', months: [3, 4, 5, 6, 7], temp: '25-35°C' }
+            ];
+            
+            const html = crops.map(crop => {
+                const isInSeason = crop.months.includes(month);
+                return `
+                    <div class="forecast-day" style="background: ${isInSeason ? 'rgba(17, 180, 117, 0.1)' : 'var(--darker-bg)'}; border: 2px solid ${isInSeason ? '#11b475' : 'var(--border-color)'};">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">${crop.icon}</div>
+                        <div class="forecast-day-name">${crop.name}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin: 8px 0;">
+                            ${crop.season}
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--primary-color);">
+                            ${crop.temp}
+                        </div>
+                        ${isInSeason ? '<div style="margin-top: 10px; padding: 5px 10px; background: #11b475; color: white; border-radius: 5px; font-size: 0.8rem; font-weight: 700;">IN SEASON</div>' : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('cropCalendar').innerHTML = html;
+        }
+
+        // Display soil conditions
+        function displaySoilConditions(data) {
+            const current = data.current;
+            const forecast = data.forecast.forecastday;
+            
+            // Calculate soil moisture index
+            const recentRain = forecast.slice(0, 3).reduce((sum, day) => sum + day.day.totalprecip_mm, 0);
+            const avgHumidity = forecast.slice(0, 3).reduce((sum, day) => sum + day.day.avghumidity, 0) / 3;
+            
+            let soilMoisture = 'Moderate';
+            let soilColor = 'var(--primary-color)';
+            if (recentRain > 50 || avgHumidity > 80) {
+                soilMoisture = 'High';
+                soilColor = '#28a745';
+            } else if (recentRain < 10 && avgHumidity < 40) {
+                soilMoisture = 'Low';
+                soilColor = '#dc3545';
+            }
+            
+            const html = `
+                <div class="recommendation-item">
+                    <div class="recommendation-title">
+                        <i class="fas fa-tint"></i>
+                        Soil Moisture Level
+                    </div>
+                    <div class="recommendation-text">
+                        <strong style="color: ${soilColor}; font-size: 1.2rem;">${soilMoisture}</strong><br>
+                        Recent rainfall: ${recentRain.toFixed(1)} mm | Average humidity: ${avgHumidity.toFixed(0)}%<br>
+                        ${soilMoisture === 'Low' ? '⚠️ Consider irrigation' : soilMoisture === 'High' ? '✅ Good moisture levels' : 'Monitor soil conditions'}
+                    </div>
+                </div>
+                
+                <div class="recommendation-item">
+                    <div class="recommendation-title">
+                        <i class="fas fa-temperature-half"></i>
+                        Soil Temperature
+                    </div>
+                    <div class="recommendation-text">
+                        Estimated: ${Math.round(current.temp_c - 2)}°C (2°C below air temp)<br>
+                        ${current.temp_c > 30 ? '⚠️ High soil temperature - consider mulching' : current.temp_c < 10 ? '❄️ Cold soil - delay planting sensitive crops' : '✅ Suitable for most crops'}
+                    </div>
+                </div>
+                
+                <div class="recommendation-item">
+                    <div class="recommendation-title">
+                        <i class="fas fa-sun"></i>
+                        Growing Conditions
+                    </div>
+                    <div class="recommendation-text">
+                        UV Index: ${current.uv} (${getUVDescription(current.uv)})<br>
+                        Sunlight: ${current.cloud < 30 ? 'Excellent ☀️' : current.cloud < 60 ? 'Good ⛅' : 'Limited ☁️'}<br>
+                        ${current.cloud < 30 ? 'Perfect for photosynthesis' : 'Adequate light for most crops'}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('soilConditions').innerHTML = html;
+        }
+
+        // Display livestock care
+        function displayLivestockCare(data) {
+            const current = data.current;
+            const forecast = data.forecast.forecastday;
+            
+            const recommendations = [];
+            
+            // Temperature-based recommendations
+            if (current.temp_c > 30) {
+                recommendations.push({
+                    icon: 'fa-water',
+                    title: 'Heat Stress Management',
+                    text: `Temperature: ${Math.round(current.temp_c)}°C - Provide extra water (increase by 50%), ensure shade, use fans/misters, avoid moving animals during peak heat (12 PM - 4 PM).`
+                });
+            } else if (current.temp_c < 10) {
+                recommendations.push({
+                    icon: 'fa-home',
+                    title: 'Cold Weather Protection',
+                    text: `Temperature: ${Math.round(current.temp_c)}°C - Provide warm shelter, extra bedding, increase feed by 10-15%, protect young animals, ensure water doesn't freeze.`
+                });
+            } else {
+                recommendations.push({
+                    icon: 'fa-check-circle',
+                    title: 'Comfortable Conditions',
+                    text: `Temperature: ${Math.round(current.temp_c)}°C - Ideal conditions for livestock. Maintain regular feeding and watering schedule.`
+                });
+            }
+            
+            // Wind recommendations
+            if (current.wind_kph > 30) {
+                recommendations.push({
+                    icon: 'fa-wind',
+                    title: 'Wind Protection',
+                    text: `Wind speed: ${current.wind_kph} km/h - Provide windbreaks, secure loose structures, move animals to sheltered areas.`
+                });
+            }
+            
+            // Rain recommendations
+            const rainChance = forecast[0].day.daily_chance_of_rain;
+            if (rainChance > 60) {
+                recommendations.push({
+                    icon: 'fa-cloud-rain',
+                    title: 'Rain Preparation',
+                    text: `${rainChance}% chance of rain - Ensure dry shelter available, check drainage in animal areas, protect feed storage.`
+                });
+            }
+            
+            // Humidity recommendations
+            if (current.humidity > 75) {
+                recommendations.push({
+                    icon: 'fa-droplet',
+                    title: 'High Humidity Alert',
+                    text: `Humidity: ${current.humidity}% - Improve ventilation, monitor for respiratory issues, check for mold in feed and bedding.`
+                });
+            }
+            
+            // General care
+            recommendations.push({
+                icon: 'fa-heart',
+                title: 'Daily Care Checklist',
+                text: '✓ Fresh water available ✓ Clean feeding areas ✓ Check for signs of illness ✓ Inspect fencing ✓ Monitor behavior'
+            });
+            
+            const html = recommendations.map(rec => `
+                <div class="recommendation-item">
+                    <div class="recommendation-title">
+                        <i class="fas ${rec.icon}"></i>
+                        ${rec.title}
+                    </div>
+                    <div class="recommendation-text">${rec.text}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('livestockCare').innerHTML = html;
+        }
+
+        // Display pest alerts
+        function displayPestAlerts(data) {
+            const current = data.current;
+            const forecast = data.forecast.forecastday;
+            
+            const alerts = [];
+            
+            // Temperature-based pest risks
+            if (current.temp_c > 25 && current.temp_c < 35) {
+                alerts.push({
+                    level: 'high',
+                    pest: 'Aphids & Whiteflies',
+                    risk: 'High',
+                    reason: 'Warm temperatures favor rapid reproduction',
+                    action: 'Monitor plants daily, use neem oil or insecticidal soap, introduce beneficial insects'
+                });
+            }
+            
+            // Humidity-based risks
+            if (current.humidity > 70) {
+                alerts.push({
+                    level: 'high',
+                    pest: 'Fungal Diseases',
+                    risk: 'High',
+                    reason: `High humidity (${current.humidity}%) promotes fungal growth`,
+                    action: 'Improve air circulation, avoid overhead watering, apply fungicides preventively'
+                });
+            }
+            
+            // Rain-based risks
+            const recentRain = forecast.slice(0, 2).reduce((sum, day) => sum + day.day.totalprecip_mm, 0);
+            if (recentRain > 20) {
+                alerts.push({
+                    level: 'medium',
+                    pest: 'Slugs & Snails',
+                    risk: 'Medium',
+                    reason: 'Wet conditions attract mollusks',
+                    action: 'Use barriers, traps, or organic pellets around vulnerable plants'
+                });
+            }
+            
+            // Warm & dry conditions
+            if (current.temp_c > 30 && current.humidity < 40) {
+                alerts.push({
+                    level: 'medium',
+                    pest: 'Spider Mites',
+                    risk: 'Medium',
+                    reason: 'Hot, dry weather favors spider mites',
+                    action: 'Increase humidity around plants, spray with water, use miticides if needed'
+                });
+            }
+            
+            // General monitoring
+            alerts.push({
+                level: 'low',
+                pest: 'General Monitoring',
+                risk: 'Preventive',
+                reason: 'Regular inspection prevents major outbreaks',
+                action: 'Check undersides of leaves, inspect stems, look for damage patterns, act early'
+            });
+            
+            const html = alerts.map(alert => {
+                const color = alert.level === 'high' ? '#dc3545' : alert.level === 'medium' ? '#ffc107' : '#28a745';
+                return `
+                    <div class="recommendation-item" style="border-left-color: ${color};">
+                        <div class="recommendation-title">
+                            <i class="fas fa-bug"></i>
+                            ${alert.pest}
+                            <span style="background: ${color}; color: white; padding: 3px 8px; border-radius: 5px; font-size: 0.75rem; margin-left: 10px;">
+                                ${alert.risk.toUpperCase()}
+                            </span>
+                        </div>
+                        <div class="recommendation-text">
+                            <strong>Why:</strong> ${alert.reason}<br>
+                            <strong>Action:</strong> ${alert.action}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('pestAlerts').innerHTML = html;
+        }
+
+        // Load data on page load - try to get location, fallback to Cairo
+        window.addEventListener('load', () => {
+            if (navigator.geolocation) {
+                useMyLocation();
+            } else {
+                // Fallback to Cairo if geolocation not supported
+                document.getElementById('locationInput').value = 'Cairo';
+                loadAgricultureData();
+            }
+        });
+    </script>
+</body>
+</html>

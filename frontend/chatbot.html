@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo Bot - EcoPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dashboard">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="echopulse.jpg" alt="EcoPulse Logo" style="height: 40px; border-radius: 8px;">
+                <h1><a href="index.html">EcoPulse</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="air_quality_cities_heatmap.html">Heatmap</a></li>
+                <li><a href="weather_forecast.html">Weather</a></li>
+                <li><a href="agriculture.html">Agriculture</a></li>
+                <li><a href="co2_info.html">CO₂ Info</a></li>
+                <li><a href="chatbot.html" class="active">Echo Bot</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container">
+        <div class="chat-sidebar">
+            <div class="chat-header">
+                <img src="echopulse.jpg" alt="EcoPulse" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom: 10px;">
+                <h2>EcoPulse Assistant</h2>
+                <p>Your Environmental Guide | مساعدك البيئي</p>
+            </div>
+
+            <div class="chat-info">
+                <h3>I can help you with | يمكنني مساعدتك في:</h3>
+                <ul class="help-list">
+                    <li><i class="fas fa-thermometer-half"></i> Understanding AQI levels | فهم مستويات AQI</li>
+                    <li><i class="fas fa-wind"></i> Information about pollutants | معلومات عن الملوثات</li>
+                    <li><i class="fas fa-heartbeat"></i> Health effects | التأثيرات الصحية</li>
+                    <li><i class="fas fa-shield-alt"></i> Protection tips | نصائح الحماية</li>
+                    <li><i class="fas fa-satellite"></i> NASA satellite data | بيانات أقمار ناسا</li>
+                    <li><i class="fas fa-cloud-sun"></i> Weather forecasts | توقعات الطقس</li>
+                    <li><i class="fas fa-leaf"></i> Environmental tips | نصائح بيئية</li>
+                </ul>
+            </div>
+
+            <div class="quick-questions">
+                <h3>Quick Questions | أسئلة سريعة</h3>
+                <button class="quick-btn" onclick="sendQuickMessage('What is AQI?')">What is AQI?</button>
+                <button class="quick-btn" onclick="sendQuickMessage('ما هو AQI؟')">ما هو AQI؟</button>
+                <button class="quick-btn" onclick="sendQuickMessage('Tell me about PM2.5')">About PM2.5</button>
+                <button class="quick-btn" onclick="sendQuickMessage('أخبرني عن PM2.5')">عن PM2.5</button>
+                <button class="quick-btn" onclick="sendQuickMessage('How to protect myself?')">Protection tips</button>
+                <button class="quick-btn" onclick="sendQuickMessage('كيف أحمي نفسي؟')">نصائح الحماية</button>
+                <button class="quick-btn" onclick="sendQuickMessage('Health effects of pollution')">Health effects</button>
+                <button class="quick-btn" onclick="sendQuickMessage('التأثيرات الصحية للتلوث')">التأثيرات الصحية</button>
+                <button class="quick-btn" onclick="sendQuickMessage('What causes air pollution?')">Pollution causes</button>
+                <button class="quick-btn" onclick="sendQuickMessage('ما أسباب تلوث الهواء؟')">أسباب التلوث</button>
+            </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar"><img src="echopulse.jpg" style="width: 40px; height: 40px; border-radius: 50%;"></div>
+                    <div class="message-content">
+                        <p><strong>مرحباً! Hello!</strong></p>
+                        <p>I'm EcoPulse Assistant, your environmental guide. I can help you in both English and Arabic!</p>
+                        <p>أنا مساعد EcoPulse، دليلك البيئي. يمكنني مساعدتك بالعربية والإنجليزية!</p>
+                        <p><strong>I can answer questions about | يمكنني الإجابة عن:</strong></p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>What is AQI? | ما هو مؤشر جودة الهواء؟</li>
+                            <li>Tell me about PM2.5 | أخبرني عن الجسيمات الدقيقة</li>
+                            <li>How to protect myself? | كيف أحمي نفسي؟</li>
+                            <li>Health effects of pollution | التأثيرات الصحية للتلوث</li>
+                            <li>What causes air pollution? | ما أسباب تلوث الهواء؟</li>
+                        </ul>
+                        <p>Try asking me any of these questions! | جرب أن تسألني أي من هذه الأسئلة!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Ask me anything... | اسألني أي شيء..." onkeypress="handleChatKeypress(event)">
+                    <button class="btn btn-primary" onclick="sendMessage()" id="sendBtn">
+                        <span id="sendIcon"><i class="fas fa-paper-plane"></i></span>
+                        <span id="sendLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
